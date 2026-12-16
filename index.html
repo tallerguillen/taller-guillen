@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Guillén | Taller Eléctrico Automotriz y Auto Climas en Apodaca, Nuevo León</title>
 
-  <!-- SEO Local y Rastreadores (optimizado sin sobreoptimización) -->
+  <!-- SEO Local y Rastreadores -->
   <meta name="description" content="Taller Eléctrico Automotriz y Auto Climas Guillén en Apodaca, Nuevo León. Reparación de aire acondicionado automotriz, carga de gas refrigerante, calefacción, compresores, alternadores, marchas, cortos eléctricos, escáner de alta gama y mecánica en general.">
   <meta name="keywords" content="taller eléctrico automotriz Apodaca, auto climas Apodaca Nuevo León, aire acondicionado automotriz Apodaca, carga de gas refrigerante automotriz, reparación de compresores, condensadores y evaporadores, calefacción automotriz, escáner de alta gama, reparación de cortos eléctricos, marchas y alternadores Apodaca, mecánica en general Apodaca, Taller Guillén">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
@@ -100,6 +100,7 @@
 
     html {
       scroll-behavior: smooth;
+      overflow-x: clip;
     }
 
     body {
@@ -107,7 +108,7 @@
       background-color: var(--bg-deep);
       color: var(--text-main);
       line-height: 1.6;
-      overflow-x: hidden;
+      overflow-x: clip;
     }
 
     h1, h2, h3, h4, .font-display {
@@ -135,7 +136,7 @@
       left: 0;
       width: 100%;
       z-index: 1000;
-      background: rgba(3, 11, 28, 0.92);
+      background: rgba(3, 11, 28, 0.94);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid rgba(0, 183, 255, 0.35);
       box-shadow: 0 4px 24px rgba(0, 102, 255, 0.18);
@@ -146,12 +147,14 @@
       align-items: center;
       justify-content: space-between;
       height: 88px;
+      gap: 12px;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
+      min-width: 0;
     }
 
     .brand img {
@@ -161,6 +164,7 @@
       object-fit: contain;
       border: 1px solid rgba(0, 183, 255, 0.45);
       box-shadow: 0 0 16px rgba(0, 132, 255, 0.35);
+      flex-shrink: 0;
     }
 
     .brand-text {
@@ -213,6 +217,7 @@
       font-size: 0.96rem;
       border: 1px solid rgba(255, 255, 255, 0.18);
       transition: transform 0.2s ease, box-shadow 0.25s ease;
+      white-space: nowrap;
     }
 
     .nav-cta:hover {
@@ -229,6 +234,7 @@
       border-radius: 8px;
       cursor: pointer;
       font-size: 1.3rem;
+      flex-shrink: 0;
     }
 
     /* ================= HERO CON FONDO AZUL ELÉCTRICO ================= */
@@ -304,8 +310,8 @@
     }
 
     .hero h1 {
-      font-size: clamp(2.4rem, 4.7vw, 3.9rem);
-      line-height: 1.05;
+      font-size: clamp(2.15rem, 4.7vw, 3.9rem);
+      line-height: 1.06;
       margin-bottom: 18px;
       text-shadow: 0 4px 18px rgba(0, 0, 0, 0.65);
     }
@@ -319,7 +325,7 @@
     }
 
     .hero-desc {
-      font-size: 1.05rem;
+      font-size: 1.02rem;
       color: #eaf4ff;
       margin-bottom: 16px;
       max-width: 600px;
@@ -331,7 +337,7 @@
       background: rgba(225, 29, 36, 0.88);
       color: #ffffff;
       font-weight: 700;
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       padding: 7px 14px;
       border-radius: 6px;
       margin-bottom: 28px;
@@ -363,6 +369,7 @@
 
     .btn svg {
       transition: transform 0.25s ease;
+      flex-shrink: 0;
     }
 
     .btn:hover {
@@ -510,6 +517,7 @@
       background: linear-gradient(90deg, #041333 0%, #0a2d75 50%, #041333 100%);
       border-bottom: 1px solid var(--border-blue);
       padding: 34px 0;
+      overflow-x: clip;
     }
 
     .trust-grid {
@@ -551,6 +559,7 @@
     /* ================= SECCIONES GENERALES ================= */
     section {
       padding: 86px 0;
+      overflow-x: clip;
     }
 
     .section-header {
@@ -570,7 +579,7 @@
     }
 
     .section-header h2 {
-      font-size: clamp(2.1rem, 3.8vw, 3rem);
+      font-size: clamp(2rem, 3.8vw, 3rem);
       margin-bottom: 14px;
       text-shadow: 0 3px 14px rgba(0, 0, 0, 0.45);
     }
@@ -641,7 +650,7 @@
       padding: 22px 28px;
       text-align: center;
       font-family: 'Oswald', sans-serif;
-      font-size: clamp(1.3rem, 2.6vw, 1.8rem);
+      font-size: clamp(1.25rem, 2.6vw, 1.8rem);
       letter-spacing: 1px;
       color: #fff;
       box-shadow: 0 12px 30px rgba(225, 29, 36, 0.32);
@@ -687,7 +696,8 @@
       border-bottom: 2px solid var(--blue-neon);
     }
 
-    .service-img-wrap img {
+    .service-img-wrap img,
+    .service-img-wrap svg.service-svg-art {
       width: 100%;
       height: 100%;
       object-fit: cover;
@@ -695,15 +705,16 @@
       transition: transform 0.45s ease;
     }
 
-    .service-card:hover .service-img-wrap img {
-      transform: scale(1.08);
+    .service-card:hover .service-img-wrap img,
+    .service-card:hover .service-img-wrap svg.service-svg-art {
+      transform: scale(1.06);
     }
 
     .service-img-wrap::after {
       content: "";
       position: absolute;
       inset: 0;
-      background: linear-gradient(180deg, rgba(0, 68, 204, 0.08) 0%, rgba(3, 11, 28, 0.58) 100%);
+      background: linear-gradient(180deg, rgba(0, 68, 204, 0.06) 0%, rgba(3, 11, 28, 0.52) 100%);
       pointer-events: none;
     }
 
@@ -915,26 +926,26 @@
     /* ================= ANIMACIONES AL MOSTRARSE POR PRIMERA VEZ ================= */
     .reveal {
       opacity: 0;
-      transform: translateY(36px);
-      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translateY(34px);
+      transition: opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1), transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .reveal-left {
       opacity: 0;
-      transform: translateX(-36px);
+      transform: translateX(-34px);
       transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .reveal-right {
       opacity: 0;
-      transform: translateX(36px);
+      transform: translateX(34px);
       transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .reveal-scale {
       opacity: 0;
-      transform: scale(0.92);
-      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: scale(0.93);
+      transition: opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1), transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .reveal.visible,
@@ -972,6 +983,10 @@
     }
 
     @media (max-width: 768px) {
+      section {
+        padding: 64px 0;
+      }
+
       .menu-toggle {
         display: block;
       }
@@ -1009,22 +1024,65 @@
       }
 
       .map-frame-wrap iframe {
-        height: 310px;
+        height: 300px;
+      }
+
+      .footer-content {
+        justify-content: center;
+        text-align: center;
+      }
+
+      .footer-brand {
+        flex-direction: column;
       }
     }
 
     @media (max-width: 520px) {
+      .nav-wrapper {
+        height: 76px;
+      }
+
+      nav {
+        top: 76px;
+      }
+
+      .brand img {
+        height: 50px;
+      }
+
+      .brand-name {
+        font-size: 1.32rem;
+      }
+
+      .brand-sub {
+        font-size: 0.64rem;
+      }
+
       .trust-grid {
         grid-template-columns: 1fr;
       }
 
       .hero {
-        padding: 120px 0 68px;
+        padding: 108px 0 60px;
+      }
+
+      .hero-logo-box {
+        padding: 16px;
+      }
+
+      .slogan-pill {
+        font-size: 1rem;
+        padding: 8px 16px;
       }
 
       .hero-actions .btn,
       .location-top .btn {
         width: 100%;
+      }
+
+      .contact-card,
+      .location-card {
+        padding: 24px 18px;
       }
     }
   </style>
@@ -1199,10 +1257,87 @@
           </div>
         </article>
 
-        <!-- 3 -->
+        <!-- 3: Manómetros de Carga de Gas Refrigerante (SVG integrado, nunca falla) -->
         <article class="service-card reveal">
           <div class="service-img-wrap">
-            <img src="gas.jpg" alt="Manómetros para Carga de Gas Refrigerante Automotriz" loading="lazy">
+            <svg class="service-svg-art" viewBox="0 0 600 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Manómetros para Carga de Gas Refrigerante Automotriz">
+              <defs>
+                <linearGradient id="bgGas" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#071329"/>
+                  <stop offset="50%" stop-color="#0d2247"/>
+                  <stop offset="100%" stop-color="#050d1e"/>
+                </linearGradient>
+                <linearGradient id="brass" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#f7d774"/>
+                  <stop offset="50%" stop-color="#c9972c"/>
+                  <stop offset="100%" stop-color="#8c6212"/>
+                </linearGradient>
+                <radialGradient id="dialFace" cx="50%" cy="45%" r="55%">
+                  <stop offset="0%" stop-color="#ffffff"/>
+                  <stop offset="85%" stop-color="#e2e8f0"/>
+                  <stop offset="100%" stop-color="#cbd5e1"/>
+                </radialGradient>
+              </defs>
+
+              <!-- Fondo -->
+              <rect width="600" height="360" fill="url(#bgGas)"/>
+              <circle cx="160" cy="140" r="140" fill="#0077ff" opacity="0.16"/>
+              <circle cx="440" cy="140" r="140" fill="#e11d24" opacity="0.14"/>
+
+              <!-- Mangueras (Azul, Amarilla, Roja) -->
+              <path d="M238 255 C238 310, 145 315, 95 360" fill="none" stroke="#0088ff" stroke-width="14" stroke-linecap="round"/>
+              <path d="M300 262 C300 315, 300 330, 300 360" fill="none" stroke="#facc15" stroke-width="14" stroke-linecap="round"/>
+              <path d="M362 255 C362 310, 455 315, 505 360" fill="none" stroke="#e11d24" stroke-width="14" stroke-linecap="round"/>
+
+              <!-- Gancho superior -->
+              <path d="M300 175 L300 72 C300 44, 336 44, 336 72 C336 86, 326 95, 316 98" fill="none" stroke="#cbd5e1" stroke-width="7" stroke-linecap="round"/>
+
+              <!-- Cuerpo central de bronce (Manifold) -->
+              <rect x="210" y="185" width="180" height="58" rx="12" fill="url(#brass)" stroke="#5c3d08" stroke-width="3"/>
+              <!-- Mirilla de vidrio central -->
+              <circle cx="300" cy="214" r="17" fill="#1e293b" stroke="#f8fafc" stroke-width="4"/>
+              <circle cx="300" cy="214" r="10" fill="#38bdf8" opacity="0.75"/>
+              <circle cx="296" cy="210" r="3" fill="#ffffff"/>
+
+              <!-- Conectores inferiores -->
+              <rect x="226" y="242" width="24" height="22" rx="4" fill="url(#brass)"/>
+              <rect x="288" y="242" width="24" height="24" rx="4" fill="url(#brass)"/>
+              <rect x="350" y="242" width="24" height="22" rx="4" fill="url(#brass)"/>
+
+              <!-- Perillas laterales -->
+              <rect x="168" y="196" width="42" height="36" rx="8" fill="#0077ff" stroke="#022c66" stroke-width="3"/>
+              <rect x="390" y="196" width="42" height="36" rx="8" fill="#e11d24" stroke="#66080c" stroke-width="3"/>
+
+              <!-- Soportes de relojes -->
+              <rect x="206" y="156" width="22" height="32" fill="url(#brass)"/>
+              <rect x="372" y="156" width="22" height="32" fill="url(#brass)"/>
+
+              <!-- MANÓMETRO AZUL (BAJA PRESIÓN) -->
+              <circle cx="217" cy="118" r="68" fill="#0066dd" stroke="#60d5ff" stroke-width="4"/>
+              <circle cx="217" cy="118" r="56" fill="url(#dialFace)" stroke="#0f172a" stroke-width="3"/>
+              <!-- Arco de escala azul/verde -->
+              <path d="M174 142 A48 48 0 1 1 260 142" fill="none" stroke="#0284c7" stroke-width="6" stroke-dasharray="10 6"/>
+              <path d="M178 136 A42 42 0 0 1 205 78" fill="none" stroke="#16a34a" stroke-width="5"/>
+              <!-- Texto -->
+              <text x="217" y="96" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="11" font-weight="700" fill="#0f172a">LOW PSI</text>
+              <text x="217" y="152" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="10" font-weight="700" fill="#0284c7">R134a</text>
+              <!-- Aguja -->
+              <line x1="217" y1="118" x2="188" y2="90" stroke="#0f172a" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="217" cy="118" r="7" fill="#0f172a"/>
+
+              <!-- MANÓMETRO ROJO (ALTA PRESIÓN) -->
+              <circle cx="383" cy="118" r="68" fill="#d9161d" stroke="#fca5a5" stroke-width="4"/>
+              <circle cx="383" cy="118" r="56" fill="url(#dialFace)" stroke="#0f172a" stroke-width="3"/>
+              <!-- Arco de escala rojo -->
+              <path d="M340 142 A48 48 0 1 1 426 142" fill="none" stroke="#dc2626" stroke-width="6" stroke-dasharray="10 6"/>
+              <path d="M395 78 A42 42 0 0 1 422 136" fill="none" stroke="#b91c1c" stroke-width="5"/>
+              <!-- Texto -->
+              <text x="383" y="96" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="11" font-weight="700" fill="#0f172a">HIGH PSI</text>
+              <text x="383" y="152" text-anchor="middle" font-family="Montserrat, sans-serif" font-size="10" font-weight="700" fill="#dc2626">R134a</text>
+              <!-- Aguja -->
+              <line x1="383" y1="118" x2="416" y2="94" stroke="#dc2626" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="383" cy="118" r="7" fill="#0f172a"/>
+            </svg>
           </div>
           <div class="service-body">
             <h3>Carga de Gas Refrigerante</h3>
@@ -1449,7 +1584,12 @@
       });
     });
 
-    // Efecto al mostrarse el contenido por primera vez (solo una vez por elemento)
+    // Efecto escalonado en tarjetas de servicio al mostrarse por primera vez
+    document.querySelectorAll('.services-grid .service-card').forEach((card, index) => {
+      card.style.transitionDelay = `${(index % 3) * 0.08}s`;
+    });
+
+    // Animación de entrada única al mostrarse cada elemento por primera vez
     const revealElements = document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale');
 
     const observer = new IntersectionObserver((entries, obs) => {
@@ -1460,8 +1600,8 @@
         }
       });
     }, {
-      threshold: 0.12,
-      rootMargin: '0px 0px -40px 0px'
+      threshold: 0.1,
+      rootMargin: '0px 0px -30px 0px'
     });
 
     revealElements.forEach(el => observer.observe(el));
